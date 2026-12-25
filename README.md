@@ -1,4 +1,4 @@
-# P4-CAN 4.0 · 官方 UI147 重设计 + Wi-Fi 数据通道（iOS / Android）
+# P4-CAN 4.0 · 官方 UI147 重设计 + Wi-Fi 数据通道 + 水豚噜噜仪表（iOS / Android）
 
 这是**官方 4.0.07 App**（iOS）和**官方 4.0 安卓 App** 的可运行补丁版本：界面采用作者提供的官方 **UI 更新包 147**（见截图），不是固件 WiFi 后台页面的 iframe。原版 `P4Link` 蓝牙逻辑、设备连接、固件隧道仍然使用原作者代码。
 
@@ -6,8 +6,8 @@
 
 | 平台 | 文件 | 版本 | SHA-256 |
 |---|---|---|---|
-| iOS | [P4CAN-v4.0.08-ui147-wifi-unsigned.ipa](dist/P4CAN-v4.0.08-ui147-wifi-unsigned.ipa) | 4.0.08 (54) | `a9a78e2dc59c19fc162d80b32f0ebb7ffafd4e29addd4940ae578a8df681be81` |
-| Android | [P4CAN-Android-4.0.11-ui147-wifi.apk](dist/P4CAN-Android-4.0.11-ui147-wifi.apk) | 4.0.11 (51) | `e812f2f40d34ac624b9bb6d88b77c10b99c8397e814fc6aabbfc2d637f4a5bd3` |
+| iOS | [P4CAN-v4.0.09-ui147-wifi-unsigned.ipa](dist/P4CAN-v4.0.09-ui147-wifi-unsigned.ipa) | 4.0.09 (55) | `fe71e673acdded5d9b1e6a94fa38ed3de08d6f2ad353caa4dd3bbc6cbb1699e1` |
+| Android | [P4CAN-Android-4.0.12-ui147-wifi.apk](dist/P4CAN-Android-4.0.12-ui147-wifi.apk) | 4.0.12 (52) | `566b05aa60fffa0f7bb688f936553a4b2788b5aa605e29c4de5f64a3b0993010` |
 
 - iOS IPA **未签名**；AltStore / Sideloadly / zsign 重签。主 App 与 `P4WiFiBridge.framework` 需同一 Team。
 - Android APK 用本仓库测试证书签名（`CN=P4-CAN WiFi Patch`，SHA-256 `7d86532767d196bb16933784a4b8ca51a62bf5cba6f849d3993f8f06d2e86907`）；与原作者 APK 签名不同，**需先卸载原版再安装**。
@@ -23,9 +23,18 @@
 <img src="docs/ui147-wifi-sheet.png" width="32%" alt="Wi-Fi 数据通道" />
 </div>
 
+### 本轮新增
+
+- **Wi-Fi 数据通道不再闪烁**：改为 `MutationObserver` 在 UI 每次重绘的同一轮事件循环里补回入口行；不再用 600ms 定时补行。切换设备页、状态刷新、开合弹层时入口保持在。已用 rAF 逐帧采样验证真实重绘期间 0 帧缺失。
+- **仪表新增「水豚噜噜」主题**：驾驶仪表 → 右下角样式名 → 样式 → **联名主题 → 水豚噜噜**。暖粉奶油色噜噜小镇、橘子屋、橘子树、噜噜小车和橙色水豚；是原创建模的本地 SVG，不是拿高德素材截图。原有 17 个主题、字号/数据项/布局等设置不变。
+- **固件高级工具**：设备页新增入口，应用内全屏打开固件 WiFi 后台（`http://<host>/`），包含新版 UI147 没有的抓包、ResearchCapture、S3XY 设备管理、R79 AP、连续 AP、国家地区、ULC、系统诊断与重置等网页后台功能。**主界面仍是 UI147**，只有这个按需打开的“高级工具页”是固件自带的网页；只在 WiFi 下可用。为它把 CSP 额外追加 `frame-src http: https:`，其他 CSP 规则未动。Android WebView 原本即 `MIXED_CONTENT_ALWAYS_ALLOW`。
+- 版本：iOS 4.0.09 (55)，Android 4.0.12 (52)。
+
+![水豚噜噜仪表主题](docs/ui147-cluster-capybara.png)
+
 - 使用用户提供的 `p4-ui-update(13).json` 内页（**interface 147**，`logTitle`: “眨眼致谢·AP关雨刷·实验功能二级菜单”，minShell 45）。它包含原 UI 预览包没有的真实模式：检测到 `window.webkit.messageHandlers.p4` 后，用原版 App 的同一套 message bridge 读取实时状态并操作设备。
-- 五个标签为 **总览 / 控制 / 车况 / 自动化 / 设备**；这是作者新版设计。**没有**把固件 Wi-Fi 后台网页塞回 App，也没有 iframe。
-- **驾驶仪表 / cluster 的 UI、样式和功能没有改**（沿用 UI147 原文；本补丁只加了“设备”页的 Wi-Fi 数据通道行与底部弹层）。
+- 五个标签为 **总览 / 控制 / 车况 / 自动化 / 设备**；这是作者新版设计。主界面不使用 iframe；只有“设备 → 固件高级工具”按需全屏打开固件自己的高级工具页。
+- 驾驶仪表的原有主题、数据项和功能没有改；**新增一个“水豚噜噜”主题**（不是替换原有主题），并在“设备”页加了 Wi-Fi 数据通道和固件高级工具两行。
 - 原版 4.0.07 内置的 139/128 预览页被 147 页面替换；没有用 3.17.1 的旧 HTML（3.17.3 旧版见 p4can-bluetooth-wifi-hybrid 仓库的 v3.17.3 release）。
 
 ## 最新固件功能
@@ -48,22 +57,22 @@
 
 ### iOS
 - Base：官方 `P4-CAN-v4.0.07-unsigned.ipa`（SHA-256 `6cfbd2f0…72127`），App 二进制 `e50d48814ed204a6d5d34dd29efbad4dadfe2ede8c97a0b4bbb0024b8e0fc20d`。
-- 替换 `Payload/P4Bluetooth.app/index.html`（官方 UI147 + 我们的 Wi-Fi 行/弹层脚本）并加 `Frameworks/P4WiFiBridge.framework`。
+- 替换 `Payload/P4Bluetooth.app/index.html`（官方 UI147（含水豚噜噜主题）+ 我们的 Wi-Fi/高级工具脚本）并加 `Frameworks/P4WiFiBridge.framework`。
 - 用 LIEF 在 arm64 主二进制加一条 `@executable_path/Frameworks/P4WiFiBridge.framework/P4WiFiBridge` 的 `LC_LOAD_DYLIB`；不改 Swift `P4Link` 和界面逻辑。
-- Info.plist：`4.0.08 / 54`、`P4WiFiBridgeVersion 1.2`、`P4UIPatch ui147`、ATS / 本地网络说明。
+- Info.plist：`4.0.09 / 55`、`P4WiFiBridgeVersion 1.2`、`P4UIPatch ui147+capybara`、ATS / 本地网络说明。
 - 构建：`scripts/build_ios.sh [官方 4.0.07 IPA 路径]`。
 
 ### Android
 - Base：官方 Android APK（文件名 4.0.07，包内实际 `4.0.10 (50)`，SHA-256 `59d96a55…3eca`）。
 - `assets/index.html` 换成同一份 UI147 + Wi-Fi 界面；`AndroidManifest` 开启 cleartext；`MainActivity.handleBridge` 顶部插入 `P4WiFiBridge.handleBridge(...)` 调用；把帮助类编译成 `classes2.dex`。
 - 补上 UI147 使用的 `/native/open-douyin`、`/native/open-wechat` 两个安卓缺口（调用外部 App/URL）；其余 UI147 `/native/*` 能力在官方 4.0.10 已存在。
-- 版本 `4.0.11 (51)`；AES/APK v2+v3 签名测试。构建 / 反编译项目在 `android/`。
+- 版本 `4.0.12 (52)`；APK v2+v3 签名测试。构建 / 反编译项目在 `android/`。
 
 ## 验证与边界
 
-见 [docs/VERIFICATION.md](docs/VERIFICATION.md)。已做的：iOS 真实对象测试（含 `/b/api` WiFi 拦截和 BLE 回退）、UI147 离线结构 smoke、真实模式 + 模拟原生桥 smoke、Android 打包/签名/aapt 检查。
+见 [docs/VERIFICATION.md](docs/VERIFICATION.md)。本轮额外做了：WiFi 入口逐帧稳定测试（同一设备页重绘时 0 帧缺失）、水豚噜噜选择/应用测试、固件高级工具 iframe（模拟固件后台）打开/关闭测试。已做的：iOS 真实对象测试（含 `/b/api` WiFi 拦截和 BLE 回退）、UI147 离线结构 smoke、真实模式 + 模拟原生桥 smoke、Android 打包/签名/aapt 检查。
 
-**没有**真 iPhone、真实 WKWebView、真 BLE+WiFi 设备或 Android 模拟器/真机验证；所有值来自官方 UI 的离线状态或 mock。原版 UI 的官方页面包若之后被“APP 更新与页面包”手动导入/应用，可能覆盖本补丁加的 Wi-Fi 行（原生 WiFi 路由仍在，但会失去主机设置入口）。本版本不包含固件后台网页里那些 UI147 没有页面的 lab 工具（如 capture / researchcapture / S3XY 设备管理详情）。
+**没有**真 iPhone、真实 WKWebView、真 BLE+WiFi 设备或 Android 模拟器/真机验证；所有值来自官方 UI 的离线状态或 mock。原版 UI 的官方页面包若之后被“APP 更新与页面包”手动导入/应用，可能覆盖本补丁加的 Wi-Fi 行、水豚噜噜主题和高级工具入口（原生 Wi-Fi 路由仍在，但会失去 UI 入口）；不要导入原官方 UI 包。
 
 ## 来源与声明
 

@@ -11,6 +11,8 @@
   var modal = null;
   var input = null;
   var saveButton = null;
+  var fwOverlay = null;
+  var fwFrame = null;
 
   function bridge() {
     return window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.p4;
@@ -126,31 +128,101 @@
     });
   }
 
+  function fwBaseUrl() {
+    var h = (W.host || '192.168.4.1').trim();
+    if (!/^https?:\/\//i.test(h)) h = 'http://' + h;
+    return h.replace(/\/+$/, '') + '/';
+  }
+  function ensureFwOverlay() {
+    if (fwOverlay) return;
+    fwOverlay = document.createElement('div');
+    fwOverlay.className = 'p4fw-overlay';
+    fwOverlay.setAttribute('data-p4fw-overlay', '');
+    fwOverlay.hidden = true;
+    fwOverlay.innerHTML =
+      '<header class="p4fw-bar"><button type="button" class="p4fw-done" data-p4fw-close>完成</button>' +
+        '<div class="p4fw-title">固件高级工具</div>' +
+        '<button type="button" class="p4fw-reload" data-p4fw-reload>刷新</button></header>' +
+      '<div class="p4fw-url" data-p4fw-url></div>' +
+      '<iframe class="p4fw-frame" data-p4fw-frame title="固件高级工具" src="about:blank"></iframe>';
+    document.body.appendChild(fwOverlay);
+    fwFrame = fwOverlay.querySelector('[data-p4fw-frame]');
+  }
+  function openFw() {
+    ensureFwOverlay();
+    fwOverlay.hidden = false;
+    var url = fwBaseUrl();
+    var label = fwOverlay.querySelector('[data-p4fw-url]');
+    if (label) label.textContent = url;
+    fwFrame.src = 'about:blank';
+    setTimeout(function () { if (!fwOverlay.hidden) fwFrame.src = url; }, 30);
+  }
+  function closeFw() {
+    if (!fwOverlay) return;
+    fwOverlay.hidden = true;
+    if (fwFrame) fwFrame.src = 'about:blank';
+  }
+  function reloadFw() {
+    if (!fwOverlay || fwOverlay.hidden || !fwFrame) return;
+    var url = fwBaseUrl();
+    var label = fwOverlay.querySelector('[data-p4fw-url]');
+    if (label) label.textContent = url;
+    fwFrame.src = 'about:blank';
+    setTimeout(function () { if (!fwOverlay.hidden) fwFrame.src = url; }, 30);
+  }
+
   function ensureRows() {
+    var changed = false;
     var anchors = document.querySelectorAll('button[data-a="sheet:wifi"]');
     for (var i = 0; i < anchors.length; i++) {
       var row = anchors[i].closest ? anchors[i].closest('.row') : null;
       if (!row || !row.parentNode) continue;
-      if (row.nextElementSibling && row.nextElementSibling.hasAttribute('data-p4wifi-row')) continue;
-      var r = document.createElement('div');
-      r.className = 'row';
-      r.setAttribute('data-p4wifi-row', '');
-      r.innerHTML =
-        '<button class="cell" type="button" data-p4wifi-open>' +
-          '<span class="glyph" style="--tone:var(--blue)">' +
-            '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
-              'stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-              '<path d="M12 20h.01"></path><path d="M2 8.82a15 15 0 0 1 20 0"></path>' +
-              '<path d="M5 12.859a10 10 0 0 1 14 0"></path><path d="M8.5 16.429a5 5 0 0 1 7 0"></path></svg>' +
-          '</span>' +
-          '<div class="copy">Wi-Fi 数据通道<small data-p4wifi-sub>优先使用 Wi-Fi · 自动回退蓝牙</small></div>' +
-          '<span class="go"><span class="value" data-p4wifi-state>未连接</span>' +
-            '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
-              'stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-              '<path d="m9 18 6-6-6-6"></path></svg></span>' +
-        '</button>';
-      row.parentNode.insertBefore(r, row.nextSibling);
+      var wr = row.nextElementSibling;
+      if (!wr || !wr.hasAttribute('data-p4wifi-row')) {
+        wr = document.createElement('div');
+        wr.className = 'row';
+        wr.setAttribute('data-p4wifi-row', '');
+        wr.innerHTML =
+          '<button class="cell" type="button" data-p4wifi-open>' +
+            '<span class="glyph" style="--tone:var(--blue)">' +
+              '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+                'stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                '<path d="M12 20h.01"></path><path d="M2 8.82a15 15 0 0 1 20 0"></path>' +
+                '<path d="M5 12.859a10 10 0 0 1 14 0"></path><path d="M8.5 16.429a5 5 0 0 1 7 0"></path></svg>' +
+            '</span>' +
+            '<div class="copy">Wi-Fi 数据通道<small data-p4wifi-sub>优先使用 Wi-Fi · 自动回退蓝牙</small></div>' +
+            '<span class="go"><span class="value" data-p4wifi-state>未连接</span>' +
+              '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+                'stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                '<path d="m9 18 6-6-6-6"></path></svg></span>' +
+          '</button>';
+        row.parentNode.insertBefore(wr, row.nextSibling);
+        changed = true;
+      }
+      var fr = wr.nextElementSibling;
+      if (!fr || !fr.hasAttribute('data-p4fw-row')) {
+        fr = document.createElement('div');
+        fr.className = 'row';
+        fr.setAttribute('data-p4fw-row', '');
+        fr.innerHTML =
+          '<button class="cell" type="button" data-p4fw-open>' +
+            '<span class="glyph" style="--tone:var(--orange)">' +
+              '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+                'stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>' +
+              '</svg>' +
+            '</span>' +
+            '<div class="copy">固件高级工具<small>抓包、S3XY、R79、系统重置等完整功能</small></div>' +
+            '<span class="go"><span class="value">打开</span>' +
+              '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+                'stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                '<path d="m9 18 6-6-6-6"></path></svg></span>' +
+          '</button>';
+        wr.parentNode.insertBefore(fr, wr.nextSibling);
+        changed = true;
+      }
     }
+    return changed;
   }
 
   document.addEventListener('click', function (e) {
@@ -160,6 +232,21 @@
       e.preventDefault();
       e.stopPropagation();
       openModal();
+      return;
+    }
+    if (t.closest('[data-p4fw-open]')) {
+      e.preventDefault();
+      e.stopPropagation();
+      openFw();
+      return;
+    }
+    if (t.closest('[data-p4fw-close]')) {
+      closeFw();
+      return;
+    }
+    if (t.closest('[data-p4fw-reload]')) {
+      e.preventDefault();
+      reloadFw();
       return;
     }
     if (t.closest('[data-p4wifi-close]')) {
@@ -178,7 +265,9 @@
     }
   }, true);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && modal && !modal.hidden) closeModal();
+    if (e.key !== 'Escape') return;
+    if (fwOverlay && !fwOverlay.hidden) closeFw();
+    else if (modal && !modal.hidden) closeModal();
   });
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) probe(false);
@@ -187,7 +276,17 @@
   ensureModal();
   ensureRows();
   paint();
-  setInterval(ensureRows, 600);
+  // Re-add the injected rows synchronously after every UI render. The old
+  // 600ms polling left a visible flash: render() replaces #stage and the row
+  // disappeared until the next tick. MutationObserver runs as a microtask,
+  // before the browser paints the new DOM, so the row never blinks out.
+  if (window.MutationObserver) {
+    new MutationObserver(function () {
+      if (ensureRows()) paint();
+    }).observe(document.body, { childList: true, subtree: true });
+  } else {
+    setInterval(ensureRows, 600);
+  }
   setInterval(function () { if (!document.hidden) probe(false); }, 4000);
   probe(false);
 })();

@@ -7,7 +7,7 @@ IPA="${1:-$HOME/Downloads/P4-CAN-v4.0.07-unsigned.ipa}"
 OUTDIR="$ROOT/dist"
 WORK="$ROOT/build/ios"
 APP="$WORK/Payload/P4Bluetooth.app"
-OUT="$OUTDIR/P4CAN-v4.0.08-ui147-wifi-unsigned.ipa"
+OUT="$OUTDIR/P4CAN-v4.0.09-ui147-wifi-unsigned.ipa"
 
 [[ -f "$IPA" ]] || { echo "missing $IPA"; exit 1; }
 "$ROOT/scripts/build_framework.sh"
@@ -30,14 +30,14 @@ rm -rf "$APP/Frameworks/P4WiFiBridge.framework"
 cp -R "$ROOT/build/P4WiFiBridge.framework" "$APP/Frameworks/P4WiFiBridge.framework"
 
 PB=/usr/libexec/PlistBuddy
-$PB -c "Set :CFBundleShortVersionString 4.0.08" "$APP/Info.plist"
-$PB -c "Set :CFBundleVersion 54" "$APP/Info.plist"
+$PB -c "Set :CFBundleShortVersionString 4.0.09" "$APP/Info.plist"
+$PB -c "Set :CFBundleVersion 55" "$APP/Info.plist"
 $PB -c "Add :NSAppTransportSecurity dict" "$APP/Info.plist"
 $PB -c "Add :NSAppTransportSecurity:NSAllowsArbitraryLoads bool true" "$APP/Info.plist"
 $PB -c "Add :NSAppTransportSecurity:NSAllowsLocalNetworking bool true" "$APP/Info.plist"
 $PB -c "Add :NSLocalNetworkUsageDescription string 通过 P4-CAN 的 Wi-Fi 局域网 API 优先读取仪表与车控数据；Wi-Fi 与蓝牙可同时连接。" "$APP/Info.plist"
 $PB -c "Add :P4WiFiBridgeVersion string 1.2" "$APP/Info.plist"
-$PB -c "Add :P4UIPatch string ui147" "$APP/Info.plist"
+$PB -c "Add :P4UIPatch string ui147+capybara" "$APP/Info.plist"
 plutil -lint "$APP/Info.plist" >/dev/null
 
 cp "$APP/P4Bluetooth" "$ROOT/build/P4Bluetooth.4.0.07.original"

@@ -29,3 +29,10 @@ README 截图来自 Chromium 的离线 UI147 页面，不是真机截图。
 
 - 3.17.3 旧版本（原版 3.17.1 HTML 深度改造 + 固件后台 iframe）仍在本仓库历史 / 旧 release 中；新工作从官方 4.0.07 app shell 与 UI147 起算。
 - 官方 UI147 JSON 的 meta title 仍是“P4-CAN · iOS 交互预览”（作者沿用的预览 metadata）；REAL 模式在 App 内由 bridge 触发。它不是占位假 UI——`REAL=true` 时会用 `/api/state`、`/b/api/...` 真实数据。
+
+## 4.0.09 增量（2026-12-25）
+
+- 水豚噜噜主题：原创建模的本地 SVG（`web/p4capy-scene.svg` → base64 嵌入 `web/p4capy.css`），灵感来自公开可见的高德“水豚噜噜”奶油色小镇/水豚氛围；不包含或复制高德素材。
+- 主题代码：UI147 内嵌 JS 压缩包中仅修改皮肤注册与选择器（`CLUSTER_WATER`、skin 17），加上 `data-skin=17` 映射；未改其余 17 个 skin 的渲染。
+- 高级工具：设备页新增一个按需打开的全屏 iframe，目标为固件提供的 `http://<host>/` 原始 WiFi 后台；该页不随包分发。为了它能加载，CSP 在 `connect-src 'none'` 后追加了 `frame-src http: https:`；其余 CSP 原文不动。
+- 修复闪烁：将 `p4wifi-ui.js` 中每 600ms 的补行 `setInterval` 改为 `MutationObserver`（在同一次渲染后 microtask 补回），并在插入后只对新增行调用 paint。

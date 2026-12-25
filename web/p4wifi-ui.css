@@ -20,3 +20,13 @@
 .p4wifi-actions{display:flex;gap:8px;margin-top:10px}
 .p4wifi-actions button{flex:1;min-height:42px;border:1px solid var(--line,#e9edf3);border-radius:12px;background:var(--panel,#fff);color:var(--ink,#131c2b);font:inherit;font-size:13px;font-weight:650}
 .p4wifi-note{margin:14px 0 0;font-size:12px;line-height:1.55;color:var(--muted,#6d7b91)}
+
+/* Firmware advanced tools (the firmware's own dashboard, opened on demand
+   from the 设备 page). Main UI stays the official UI147. */
+.p4fw-overlay[hidden]{display:none!important}
+.p4fw-overlay{position:fixed;inset:0;z-index:2147483100;display:flex;flex-direction:column;background:#fff;color:#131c2b}
+.p4fw-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto;min-height:48px;padding:calc(6px + env(safe-area-inset-top)) 14px 6px;background:#f7f8fb;border-bottom:1px solid #e6e9ef}
+.p4fw-bar button{min-height:36px;border:0;border-radius:999px;background:#e9edf4;color:#1a2638;padding:0 14px;font:inherit;font-size:13px;font-weight:700}
+.p4fw-title{font-size:15px;font-weight:750;white-space:nowrap}
+.p4fw-url{flex:0 0 auto;padding:5px 14px;background:#f7f8fb;color:#7b8799;font-size:11px;line-height:1.4;border-bottom:1px solid #e6e9ef;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p4fw-frame{flex:1 1 auto;width:100%;min-height:0;border:0;background:#fff}
