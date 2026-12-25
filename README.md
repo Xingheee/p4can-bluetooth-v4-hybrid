@@ -26,7 +26,7 @@
 - 使用用户提供的 `p4-ui-update(13).json` 内页（**interface 147**，`logTitle`: “眨眼致谢·AP关雨刷·实验功能二级菜单”，minShell 45）。它包含原 UI 预览包没有的真实模式：检测到 `window.webkit.messageHandlers.p4` 后，用原版 App 的同一套 message bridge 读取实时状态并操作设备。
 - 五个标签为 **总览 / 控制 / 车况 / 自动化 / 设备**；这是作者新版设计。**没有**把固件 Wi-Fi 后台网页塞回 App，也没有 iframe。
 - **驾驶仪表 / cluster 的 UI、样式和功能没有改**（沿用 UI147 原文；本补丁只加了“设备”页的 Wi-Fi 数据通道行与底部弹层）。
-- 原版 4.0.07 内置的 139/128 预览页被 147 页面替换；没有用 3.17.1 的旧 HTML（3.17.3 版本另见本仓库历史 tag/release）。
+- 原版 4.0.07 内置的 139/128 预览页被 147 页面替换；没有用 3.17.1 的旧 HTML（3.17.3 旧版见 p4can-bluetooth-wifi-hybrid 仓库的 v3.17.3 release）。
 
 ## 最新固件功能
 
