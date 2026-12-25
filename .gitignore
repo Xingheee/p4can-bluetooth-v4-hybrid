@@ -1,0 +1,8 @@
+build/
+android/build/
+android/decoded/build/
+android/decoded/dist/
+*.idsig
+__pycache__/
+*.pyc
+.DS_Store

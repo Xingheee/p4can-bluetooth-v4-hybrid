@@ -1,0 +1,65 @@
+Manifest-Version: 1.0
+
+Name: AndroidManifest.xml
+SHA-256-Digest: sQ9in0engxVIgQJfSdP3eyX8sGS7NzeB0z1Cxo/svFs=
+
+Name: assets/index.html
+SHA-256-Digest: 1c4cMC6CQ6+Jp4SrAY39AheNhMCDRm6QAbGLTki2jAc=
+
+Name: classes.dex
+SHA-256-Digest: AhQvoEQZE8yMn/10f1AOZe8w4XdlEo//jB32OdACZh0=
+
+Name: res/mipmap-anydpi-v26/ic_launcher.xml
+SHA-256-Digest: bJ1ul7q4zftHfZTxGVWlJGWerRtig4W/DhoyVK/pHkE=
+
+Name: res/mipmap-anydpi-v26/ic_launcher_round.xml
+SHA-256-Digest: bJ1ul7q4zftHfZTxGVWlJGWerRtig4W/DhoyVK/pHkE=
+
+Name: res/mipmap-hdpi-v4/ic_launcher.png
+SHA-256-Digest: +u1wHfQ6xJRsscHlXZxum+4EfAAUliF/TOTAdEV6lTQ=
+
+Name: res/mipmap-hdpi-v4/ic_launcher_foreground.png
+SHA-256-Digest: Ed6IbVZ3H9hCI8jzAKVxWACBGGWo2ujCfB1APBCCKrw=
+
+Name: res/mipmap-hdpi-v4/ic_launcher_round.png
+SHA-256-Digest: 4UjBBvu9mhcb2qwYmKustKGq0tbuDjq+A5A4ndRh20I=
+
+Name: res/mipmap-mdpi-v4/ic_launcher.png
+SHA-256-Digest: +COWgA6I8bA0o8t7/F2g5dNjdk/bscarffAnvrzyziI=
+
+Name: res/mipmap-mdpi-v4/ic_launcher_foreground.png
+SHA-256-Digest: g/cSGOyXlUAT5j68AGBwyuFNFLrSEstBvPtGyymeB3Y=
+
+Name: res/mipmap-mdpi-v4/ic_launcher_round.png
+SHA-256-Digest: f1knqgeqz3MV2RSOfjajbhQ9nvAzIgAioClHCM9NOa0=
+
+Name: res/mipmap-xhdpi-v4/ic_launcher.png
+SHA-256-Digest: 9+zwiCoHYgZkdkUlODsaSxaVQ9gSjIgUdePTJMNwnhQ=
+
+Name: res/mipmap-xhdpi-v4/ic_launcher_foreground.png
+SHA-256-Digest: gMauI64stGccEokeAb4v9WEriQkdcQx1SvV5KXeqWxk=
+
+Name: res/mipmap-xhdpi-v4/ic_launcher_round.png
+SHA-256-Digest: REfoa8dvDxjAQg1toMho5z6XRqkuGvty0xHbdJqgHb8=
+
+Name: res/mipmap-xxhdpi-v4/ic_launcher.png
+SHA-256-Digest: xa3e0PaGo6pPk84rglJ2yQ6vcgTzkX11wqiBGMzwP1c=
+
+Name: res/mipmap-xxhdpi-v4/ic_launcher_foreground.png
+SHA-256-Digest: yqOmnXApoG2pvvV//NfW4HXzLwBXnDdepgoVshSEXAU=
+
+Name: res/mipmap-xxhdpi-v4/ic_launcher_round.png
+SHA-256-Digest: XE+09EE76mBje3qmS03OMF6zLIpUKUp7Y3LzPlyqu6Y=
+
+Name: res/mipmap-xxxhdpi-v4/ic_launcher.png
+SHA-256-Digest: Rly4ATdSv3U3uY96sm90ARlfpeyK/Q/5smJ72bbcvYQ=
+
+Name: res/mipmap-xxxhdpi-v4/ic_launcher_foreground.png
+SHA-256-Digest: UvVHEdeB/QRQfyF7UXEEcLikKkCQmMgyrvf4iKRo9bw=
+
+Name: res/mipmap-xxxhdpi-v4/ic_launcher_round.png
+SHA-256-Digest: Dnk8l5fLq6sz1/nTXHUMjOZCLhE0oxrMgSG63+haKAw=
+
+Name: resources.arsc
+SHA-256-Digest: ywgKUuCQcsCZg4DVxkeA/lvENU1irwGWRZFl9TPwCnc=
+

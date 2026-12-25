@@ -1,0 +1,22 @@
+/* P4 Wi-Fi data path — additions for the v147 app UI. */
+.p4wifi-modal[hidden]{display:none!important}
+.p4wifi-modal{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center}
+.p4wifi-scrim{position:absolute;inset:0;background:rgba(5,12,24,.42)}
+.p4wifi-sheet{position:relative;z-index:1;width:min(520px,100%);max-height:88vh;overflow:auto;background:var(--panel,#fff);color:var(--ink,#131c2b);border-radius:26px 26px 0 0;padding:8px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(5,12,24,.22)}
+.p4wifi-handle{width:36px;height:5px;border-radius:999px;background:var(--line,#e9edf3);margin:2px auto 16px}
+.p4wifi-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.p4wifi-head h2{margin:0;font-size:21px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.p4wifi-close{min-height:36px;border:0;border-radius:999px;background:var(--surface,#edf1f6);color:var(--ink,#131c2b);padding:0 14px;font:inherit;font-size:13px;font-weight:650}
+.p4wifi-state{display:flex;align-items:flex-start;gap:8px;margin:0 0 15px;font-size:13px;line-height:1.45;color:var(--muted,#6d7b91)}
+.p4wifi-dot{width:9px;height:9px;border-radius:50%;background:var(--light,#9ba7b9);flex:0 0 auto;margin-top:5px}
+.p4wifi-dot.on{background:var(--green,#0cad79)}
+.p4wifi-dot.err{background:var(--red,#e2454d)}
+.p4wifi-label{display:block;margin:0 0 6px;font-size:12px;color:var(--muted,#6d7b91)}
+.p4wifi-row{display:flex;gap:8px;align-items:stretch}
+.p4wifi-row input{flex:1;min-width:0;min-height:48px;border:1.5px solid var(--line,#e9edf3);border-radius:14px;background:var(--bg,#f3f6fa);color:var(--ink,#131c2b);font:inherit;font-size:16px;padding:0 13px;-webkit-appearance:none;appearance:none}
+.p4wifi-row input:focus{outline:2px solid var(--blue,#176bfa);outline-offset:1px}
+.p4wifi-save{flex:0 0 auto;min-height:48px;border:0;border-radius:14px;background:var(--blue,#176bfa);color:#fff;padding:0 15px;font:inherit;font-size:14px;font-weight:700}
+.p4wifi-save[disabled]{opacity:.55}
+.p4wifi-actions{display:flex;gap:8px;margin-top:10px}
+.p4wifi-actions button{flex:1;min-height:42px;border:1px solid var(--line,#e9edf3);border-radius:12px;background:var(--panel,#fff);color:var(--ink,#131c2b);font:inherit;font-size:13px;font-weight:650}
+.p4wifi-note{margin:14px 0 0;font-size:12px;line-height:1.55;color:var(--muted,#6d7b91)}
